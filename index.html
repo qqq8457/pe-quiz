@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电力电子技术期末刷题</title>
+<style>
+:root{
+--paper:#f4f1ea; --card:#fffdf8; --ink:#141414; --muted:#6d6a62; --line:#d9d3c6;
+--red:#d8422f; --blue:#23508f; --yellow:#f0b429; --green:#1f7a4d; --green-bg:#e7f2ec;
+--red-bg:#fbe9e7; --amber:#a86512; --amber-bg:#fbf1df;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.6}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 24px 120px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+h1{margin:0;font-size:26px;letter-spacing:.5px}
+.sub{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.stats{display:flex;gap:22px;text-align:right}
+.stats b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:10.5px;letter-spacing:2px;color:var(--muted)}
+.tabs{display:flex;gap:0;margin:20px 0 18px}
+.tab{border:2px solid var(--ink);background:var(--card);padding:9px 20px;font-weight:700;font-size:13px;cursor:pointer}
+.tab+.tab{border-left:0}
+.tab.on{background:var(--ink);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.paperhead{background:var(--card);border:2px solid var(--ink);padding:16px 18px;margin-bottom:16px;box-shadow:6px 6px 0 rgba(20,20,20,.12)}
+.paperhead h2{margin:0 0 6px;font-size:18px}
+.paperhead p{margin:0;font-size:12px;color:var(--muted)}
+.scoreline{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.scorebox{border:2px solid var(--ink);background:var(--paper);padding:6px 12px;min-width:88px}
+.scorebox b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.scorebox span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.q{background:var(--card);border:2px solid var(--ink);padding:18px 18px 16px;margin-bottom:16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.no{background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 8px}
+.tag{border:1px solid var(--line);font-size:10.5px;padding:1px 7px;color:var(--muted);letter-spacing:1px}
+.tag.type{color:var(--blue);border-color:#b9c9de;background:#eef3f9}
+.qtext{margin:0 0 14px;font-size:17px;font-weight:700;line-height:1.7}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);padding:11px 14px;cursor:pointer;font-size:15px;line-height:1.55;transition:.12s}
+.opt .l{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--paper);font-size:12px;font-weight:800;margin-top:1px}
+.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);background:#fff}
+.opt.sel{border-color:var(--blue);background:#e9f0f9}
+.opt.sel .l{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.correct{border-color:var(--green);background:var(--green-bg)}
+.opt.correct .l{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
+.opt.miss{border-color:var(--amber);background:var(--amber-bg)}
+.opt.miss .l{background:var(--amber);border-color:var(--amber);color:#fff}
+.opt:disabled{cursor:default}
+.blankline{font-size:16.5px;line-height:2.2;font-weight:600}
+.blankline input{width:auto;min-width:90px;max-width:220px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:2px 4px;font-weight:700;text-align:center;font-size:16px}
+.blankline input:focus{outline:2px solid var(--blue);outline-offset:2px}
+.blankline input.ok{border-color:var(--green);background:var(--green-bg)}
+.blankline input.bad{border-color:var(--red);background:var(--red-bg)}
+.calcrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.calcrow input{width:180px;border:2px solid var(--ink);padding:8px 10px;background:var(--card);font-size:16px;font-weight:700}
+.calcrow .unit{font-weight:800}
+.steps,textarea.short{width:100%;min-height:92px;border:2px solid var(--ink);background:var(--card);padding:10px 12px;font-size:14.5px;resize:vertical;line-height:1.7}
+textarea.short{min-height:150px}
+.hint{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.btn{border:2px solid var(--ink);background:var(--card);padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);background:#fff}
+.btn:active:not(:disabled){transform:translate(0,0);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default;background:var(--paper)}
+.bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:1180px;background:var(--paper);border:2px solid var(--ink);border-bottom:0;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:30}
+.bar .actions{display:flex;gap:8px;flex-wrap:wrap}
+.pinfo{font-size:13px;color:var(--muted)}
+.pinfo b{color:var(--ink);font-size:16px}
+.fb{border-left:6px solid var(--green);background:var(--green-bg);padding:12px 14px;margin-top:14px;font-size:13.5px;line-height:1.75}
+.fb.bad{border-color:var(--red);background:var(--red-bg)}
+.fb.warn{border-color:var(--amber);background:var(--amber-bg)}
+.fb b{font-weight:800}
+.fb .scorebig{font-size:20px;font-weight:800;margin-right:8px}
+.fb .line{margin:6px 0 0}
+.fb .note{color:var(--muted);font-size:12px}
+.points{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.points li{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.points .dot{width:16px;flex:0 0 16px;height:16px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px;margin-top:2px;background:var(--card)}
+.points li.hit .dot{background:var(--green);border-color:var(--green);color:#fff}
+.points li.miss .dot{background:var(--amber);border-color:var(--amber);color:#fff}
+.selfcheck{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.selfcheck label{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:5px 0;cursor:pointer}
+.selfcheck input{margin-top:3px}
+details.ref{margin-top:10px;font-size:13px}
+details.ref summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.ref div{margin-top:6px;line-height:1.8}
+.exp{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;font-size:12.5px;color:#3f3d38}
+.explbl{display:inline-block;background:var(--ink);color:#fff;font-size:10px;padding:1px 6px;margin-right:6px;letter-spacing:1px}
+aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:20px;max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+aside::-webkit-scrollbar{width:8px}
+aside::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper)}
+aside::-webkit-scrollbar-track{background:transparent}
+.panel{background:var(--card);border:2px solid var(--ink);padding:14px}
+.panel h3{margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.panel p{margin:0;font-size:12px;color:var(--muted);line-height:1.8}
+.panel .big{font-size:12.5px;color:var(--ink)}
+.badge{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:11px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:12.5px}
+.toggle .timer{font-weight:800;color:var(--ink);min-width:48px;text-align:center}
+.mini{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.nav button{aspect-ratio:1;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:12px;cursor:pointer}
+.nav button.ok{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.nav button.part{background:var(--amber-bg);border-color:var(--amber);color:var(--amber)}
+.nav button.bad{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.nav button.done{border-color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(20,20,20,.55);display:flex;align-items:flex-start;justify-content:center;padding:60px 18px;overflow:hidden;z-index:60}
+.modalbox{width:760px;max-width:100%;max-height:calc(100vh - 120px);display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.25);overflow:hidden}
+.modalhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--ink);flex:0 0 auto;background:var(--paper);z-index:1}
+.modalbody{padding:16px 18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-height:0;overscroll-behavior:contain}
+.wq{border:2px solid var(--ink);background:var(--card);padding:12px 14px}
+.wq .wt{font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.wq .ws{float:right;font-weight:800;font-size:12px}
+.wq p{margin:0 0 8px;font-size:14px;font-weight:700;line-height:1.7}
+.wq .ans{font-size:13px;line-height:1.8;color:#333}
+.wq .ans b{color:var(--green)}
+.wq .mine{color:var(--muted)}
+.wq .miss{color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 16px;font-size:13px;font-weight:700;z-index:90;transition:.2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:2px dashed var(--line);background:var(--card)}
+.kbd{display:inline-block;border:1px solid var(--line);background:var(--paper);padding:0 5px;font-size:11px;margin-left:4px}
+.star{border:0;background:transparent;font-size:18px;line-height:1;color:#b7791f;cursor:pointer;padding:0 2px}
+.star.off{color:var(--line)}
+textarea.note{width:100%;min-height:54px;margin-top:12px;border:1.5px dashed var(--line);background:var(--paper);padding:8px 10px;font-size:12.5px;line-height:1.7;resize:vertical}
+.note:focus{outline:2px solid var(--blue);outline-offset:1px;border-style:solid}
+details.exp{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;font-size:12.5px;color:#3f3d38}
+details.exp summary{cursor:pointer;font-weight:700;font-size:12px;color:var(--blue);list-style:none}
+details.exp summary::-webkit-details-marker{display:none}
+details.exp summary::marker{content:""}
+details.exp summary:before{content:"▸ ";font-size:11px}
+details.exp[open] summary:before{content:"▾ "}
+details.exp .expbody{margin-top:6px;line-height:1.8}
+.timer{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:2px 7px}
+.filterbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.wb-group{margin:0 0 6px}
+.wb-grouphead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.wb-grouphead b{font-size:14px}
+.wb-grouplist{display:flex;flex-direction:column;gap:10px}
+body.fs-s .qtext{font-size:15.5px}
+body.fs-s .opt{font-size:14px}
+body.fs-s .blankline{font-size:15px}
+body.fs-s .short,body.fs-s .steps{font-size:13.5px}
+body.fs-l .qtext{font-size:19px}
+body.fs-l .opt{font-size:16.5px}
+body.fs-l .blankline{font-size:18px}
+body.fs-l .short,body.fs-l .steps{font-size:16px}
+@media (max-width: 940px){
+main{grid-template-columns:1fr}
+aside{position:static;max-height:none;overflow:visible;padding-right:0}
+.stats{gap:12px}
+.bar{position:static;transform:none;width:auto;border:2px solid var(--ink);margin-top:16px}
+}
+details.ref div, details.exp .expbody{white-space:pre-wrap}
+.diagram-wrap{margin:8px 0}
+.crambar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.crambar .btn{padding:6px 12px;border-radius:16px;font-size:14px}
+.crambar .btn.on{background:var(--ink);color:#fff}
+.cramans{margin-top:10px;padding:10px 12px;background:var(--green-bg);border-left:4px solid var(--green);font-size:15px;line-height:1.7;white-space:pre-wrap}
+.cramans .opt-ok{background:#cdebd8;padding:2px 4px;border-radius:4px;font-weight:700}
+.qtext{white-space:normal}
+#dSubmit,#dPeek,#dNext{white-space:nowrap;font-size:13px;padding:9px 8px}
+@media (max-width: 640px){
+header{flex-wrap:wrap;align-items:flex-start;gap:12px}
+h1{font-size:22px;line-height:1.35}
+.sub{margin:6px 0 0;font-size:13px}
+.stats{width:100%;justify-content:space-between;gap:8px;text-align:left;background:#ebe7dd;padding:10px 12px;border-radius:8px}
+.stats div{flex:1}
+.stats b{font-size:20px}
+.stats span{display:block;font-size:11px;letter-spacing:0;margin-top:3px;white-space:nowrap}
+.wrap{padding:16px 12px 60px}
+.tabs .tab{flex:1;font-size:15px;padding:10px 4px}
+#dSubmit,#dPeek,#dNext{white-space:nowrap;font-size:13px;padding:9px 7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div>
+<h1>电力电子技术 · 期末刷题</h1>
+<p class="sub">62 题精编 · 错题自动收纳 · 背题 / 闯关 / 模考</p>
+</div>
+<div class="stats">
+<div><b id="stAnswered">0</b><span>已答</span></div>
+<div><b id="stScore">—</b><span>平均分</span></div>
+<div><b id="stWrong">0</b><span>待复习</span></div>
+<div><b id="stTime">—</b><span>平均用时</span></div>
+</div>
+</header>
+<div class="tabs">
+<button class="tab on" id="tabPaper" type="button">整套试卷</button>
+<button class="tab" id="tabDrill" type="button">逐题闯关</button>
+<button class="tab" id="tabCram" type="button">背题模式</button>
+</div>
+<main>
+<div>
+<section id="paperView">
+<div class="paperhead">
+<h2 id="paperTitle">第 1 套 · 混合题型 · 10 题</h2>
+<p>单选、多选、判断直接点选项；填空、简答填完再提交。任何时候都能提交，没写的题按 0 分评；主观题给采分点覆盖度，不是判卷。</p>
+<div class="scoreline">
+<div class="scorebox"><b id="pScore">0</b><span>总分 / 100</span></div>
+<div class="scorebox"><b id="pDone">0/10</b><span>已答</span></div>
+<div class="scorebox"><b id="pFull">0</b><span>满分题</span></div>
+<div class="scorebox"><b id="pPart">0</b><span>部分分题</span></div>
+</div>
+<div class="filterbar">
+<button class="btn" id="filterFull" type="button">只看错题/部分分</button>
+</div>
+</div>
+<div id="paperList"></div>
+</section>
+<section id="drillView" hidden>
+<div class="q">
+<div class="qhead">
+<span class="no" id="dNo">编号 01</span>
+<span class="tag" id="dSeen">首次出现</span>
+<span class="tag type" id="dType">单选</span>
+<span class="tag" id="dRetry" hidden>错题重练</span>
+<span class="tag" id="dTopic" hidden></span>
+<button class="star off" id="dFav" type="button" title="收藏">☆</button>
+</div>
+<div id="dBody"></div>
+<div class="fb" id="dFb" hidden></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px">
+<div>
+<button class="btn" id="dPrev" type="button" hidden>← 上一题</button>
+</div>
+<div style="display:flex;gap:8px">
+<button class="btn" id="dPeek" type="button">看答案背题</button>
+<button class="btn primary" id="dSubmit" type="button">提交本题</button>
+<button class="btn" id="dNext" type="button" disabled>下一题 →</button>
+</div>
+</div>
+<div class="hint" id="dHint">选择或填写后点「提交本题」；提交后才能看结果。</div>
+<button class="btn" id="dClearTopic" type="button" hidden>清除题型筛选</button>
+</div>
+</section>
+<section id="cramView" hidden>
+<div class="q">
+<div class="qhead" style="flex-wrap:wrap"><span class="tag type">背题速记模式</span><span class="tag">看题 → 心中默答 → 点按钮核对答案</span></div>
+<div class="crambar" id="cramFilter">
+<button class="btn on" data-cf="all" type="button">全部</button>
+<button class="btn" data-cf="填空" type="button">填空</button>
+<button class="btn" data-cf="单选" type="button">单选</button>
+<button class="btn" data-cf="判断" type="button">判断</button>
+<button class="btn" data-cf="简答" type="button">简答/计算</button>
+<button class="btn" data-cf="fav" type="button">只看收藏</button>
+<button class="btn" id="cramToggleAll" type="button">全部展开</button>
+</div>
+<div id="cramList"></div>
+</div>
+</section>
+</div>
+<aside>
+<div class="panel">
+<h3>练习设置</h3>
+<p class="big">错题优先：答错或完整度低于 80% 的题，会在下一轮更频繁出现。</p>
+<div class="toggle"><span>只看待复习</span><button class="btn" id="onlyWrong" type="button">开启</button></div>
+<div class="toggle"><span>收藏组卷 <b id="favCount">0</b> 题</span><button class="btn" id="favPaper" type="button">用收藏组卷</button></div>
+<div class="toggle"><span>解析默认</span><button class="btn" id="expToggle" type="button">收起</button></div>
+<div class="toggle"><span>字号</span><select class="btn" id="fontSel" style="padding:0 8px"><option value="s">小</option><option value="m" selected>中</option><option value="l">大</option></select></div>
+<div class="toggle"><span>计时</span><span class="timer" id="sideTimer">00:00</span><button class="btn" id="timerToggle" type="button">开启</button></div>
+<button class="btn" id="resetAll" type="button">重置全部记录</button>
+</div>
+<div class="panel" id="navPanel">
+<h3>试卷总览 <span class="badge" id="navBadge">0</span></h3>
+<div class="nav" id="nav"></div>
+<p class="mini" style="margin-top:8px">绿=满分 · 黄=部分分 · 红=不足 · 黑框=已答</p>
+</div>
+<div class="panel">
+<h3>错题本 <span class="badge" id="wrongBadge">0</span></h3>
+<p id="wrongSummary">还没有需要复习的题。</p>
+<button class="btn" id="openWrong" type="button" style="margin-top:8px">查看错题本</button>
+</div>
+<div class="panel">
+<h3>题型说明</h3>
+<p>• <b>逐题闯关</b>：一题一屏，适合手机刷题，点「看答案背题」可直接看答案并把该题记入错题复习。<br>• <b>背题模式</b>：直接看题默答，点按钮核对答案，可按题型/收藏筛选。<br>• <b>整套试卷</b>：模拟试卷自测，随时交卷评分。<br>• 错题本、收藏、笔记自动保存在本机浏览器。<br>• 题库说明：据课堂照片整理，填空原13/20/22、单选原第4题未拍到；填空原7与原15重复已合并。</p>
+</div>
+</aside>
+</main>
+</div>
+<div class="bar" id="paperBar">
+<div class="pinfo" id="barInfo">已答 <b>0</b> / 10</div>
+<div class="actions">
+<button class="btn primary" id="submitPaper" type="button">提交试卷</button>
+<select class="btn" id="exportFmt" style="padding:0 8px">
+<option value="txt">txt</option>
+<option value="md">Markdown</option>
+<option value="csv">CSV</option>
+<option value="anki">Anki</option>
+</select>
+<button class="btn" id="exportPaper" type="button">导出</button>
+<button class="btn" id="newPaper" type="button">重新开一套</button>
+</div>
+</div>
+<div class="modal" id="wrongModal" hidden>
+<div class="modalbox">
+<div class="modalhead">
+<strong>错题本 <span class="badge" id="modalCount">0</span></strong>
+<button class="btn" id="closeModal" type="button">关闭 Esc</button>
+</div>
+<div class="modalbody" id="modalBody"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="diagrams.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
