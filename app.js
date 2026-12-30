@@ -113,7 +113,7 @@ return [order.indexOf(q.ans)];
 }
 function emptyAnswer(q){
 if(q.type==="multi") return [];
-if(q.type==="blank") return q.blanks.map(function(){return "";}); 
+if(q.type==="blank") return q.blanks.map(function(){return "";});
 if(q.type==="calc") return {value:"",steps:""};
 if(q.type==="short") return {text:"",self:[]};
 return null;
@@ -290,7 +290,7 @@ if(!empty&&!res.ok&&typeof res.chosen==="number") h.push('<div class="line note"
 }
 if(q.type==="multi"){
 var corr=res.correct||correctSet(q,order), chosen=res.chosen||[];
-h.push('<div class="line">正确项：<b>'+corr.map(function(p){return LETTERS[p];}).join(" ")+'</b>'+(empty?"":"；你选了：'+chosen.map(function(p){return LETTERS[p];}).join(" "))+'</div>');
+h.push('<div class="line">正确项：<b>'+corr.map(function(p){return LETTERS[p];}).join(" ")+'</b>'+(empty?"":'；你选了：'+chosen.map(function(p){return LETTERS[p];}).join(" "))+'</div>');
 if(!empty&&res.missed&&res.missed.length) h.push('<div class="line note">漏选：'+res.missed.map(function(p){return LETTERS[p];}).join(" ")+'</div>');
 if(!empty&&res.extra&&res.extra.length) h.push('<div class="line note">错选：'+res.extra.map(function(p){return LETTERS[p];}).join(" ")+'（已扣分）</div>');
 }
